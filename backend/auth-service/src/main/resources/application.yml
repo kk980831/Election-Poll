@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/auth_service}
+  jackson:
+    default-property-inclusion: non_null
+
+security:
+  # Local-dev fallbacks after the colon. Used only when the env var isn't set.
+  # jwt-secret must match vote-service's value exactly.
+  jwt-secret: ${JWT_SECRET:local-dev-jwt-secret-change-me-32chars-minimum}
+  hash-pepper: ${HASH_PEPPER:local-dev-hash-pepper-change-me}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    AUDIT: INFO

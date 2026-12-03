@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  auth-service:
+    build: ./backend/auth-service
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/auth_service
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your .env file — 32+ random characters}
+      HASH_PEPPER: ${HASH_PEPPER:?Set HASH_PEPPER in your .env file}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+    depends_on:
+      - mongo
+
+  vote-service:
+    build: ./backend/vote-service
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/vote_service
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your .env file — must match auth-service}
+      KMS_KEY_ID: ${KMS_KEY_ID:?Set KMS_KEY_ID to a real AWS KMS key ARN — ballot encryption needs real AWS}
+      ADMIN_KEY: ${ADMIN_KEY:?Set ADMIN_KEY in your .env file}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+      # Passed through from your host so the container can call AWS KMS.
+      # Never hardcode these — this just forwards whatever `aws configure` set up locally.
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_SESSION_TOKEN: ${AWS_SESSION_TOKEN}
+      AWS_REGION: ${AWS_REGION:-ap-south-1}
+    depends_on:
+      - mongo
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_AUTH_API_URL: http://localhost:8081/api/auth
+        VITE_VOTE_API_URL: http://localhost:8082/api
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - auth-service
+      - vote-service
+
+volumes:
+  mongo-data:

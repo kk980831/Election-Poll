@@ -1,0 +1,88 @@
+:root {
+  --ink: #16241f;
+  --paper: #f6f3ec;
+  --saffron: #d98324;
+  --green: #10583f;
+  --line: #d8d0bd;
+  font-family: "Georgia", "Iowan Old Style", serif;
+}
+
+body { margin: 0; background: var(--paper); color: var(--ink); }
+
+.app { max-width: 640px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+.navbar__brand { font-size: 1.3rem; font-weight: bold; color: var(--ink); text-decoration: none; }
+.navbar__links { display: flex; gap: 1.1rem; align-items: center; font-size: 0.95rem; }
+.navbar__links a { color: var(--green); text-decoration: none; }
+.navbar__logout { background: none; border: none; color: #a3311a; cursor: pointer; font-size: 0.95rem; padding: 0; }
+
+.landing h1 { font-size: 1.9rem; margin-bottom: 0.75rem; }
+.landing p { color: #55584f; line-height: 1.5; }
+.landing__cta {
+  display: inline-block;
+  margin-top: 1.25rem;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 3px;
+}
+
+.verify-form, .voting-booth__poll {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  background: #fffdf8;
+}
+
+.verify-form label, .voting-booth__poll label {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.verify-form input[type="text"], .verify-form select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.35rem;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.verify-form__toggle { display: flex; align-items: center; gap: 0.5rem; }
+.verify-form__toggle input { width: auto; }
+
+.verify-form button, .voting-booth__poll button {
+  margin-top: 1.25rem;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 3px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.verify-form button:disabled, .voting-booth__poll button:disabled {
+  background: #9aa39c;
+  cursor: not-allowed;
+}
+
+.verify-form__error, .voting-booth__error { color: #a3311a; font-size: 0.9rem; }
+.verify-form__footnote { margin-top: 1.25rem; font-size: 0.8rem; color: #6b6e64; }
+
+.voting-booth__option { display: flex; align-items: center; gap: 0.5rem; margin: 0.4rem 0; }
+.voting-booth__confirmed { color: var(--green); font-weight: bold; }

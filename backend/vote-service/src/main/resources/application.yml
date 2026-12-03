@@ -1,0 +1,23 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: vote-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/vote_service}
+
+security:
+  # Local-dev fallbacks after the colon. Used only when the env var isn't set.
+  # jwt-secret must match auth-service's value exactly.
+  jwt-secret: ${JWT_SECRET:local-dev-jwt-secret-change-me-32chars-minimum}
+  kms-key-id: ${KMS_KEY_ID:local-dev-placeholder-no-real-kms-key}
+  admin-key: ${ADMIN_KEY:local-dev-admin-key}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
